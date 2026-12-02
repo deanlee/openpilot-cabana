@@ -4,7 +4,7 @@
 
 **Cabana is a CAN / CAN FD bus analysis and visualization tool.** It helps you decode signals, reverse‑engineer unknown messages, plot time‑series data, and replay recorded drives with synchronized video — all in one application.
 
-It ships with a built‑in [OpenDBC](https://github.com/commaai/opendbc) database containing with 50+ vehicle definitions. Works with ASC, candump, TRC logs, SocketCAN, [Panda](https://github.com/commaai/panda), and [openpilot](https://github.com/commaai/openpilot) routes. MIT licensed.
+It ships with a built‑in [OpenDBC](https://github.com/commaai/opendbc) database containing with 50+ vehicle definitions. Works with ASC, candump, TRC and CANsub CSV logs, SocketCAN, [Panda](https://github.com/commaai/panda), and [openpilot](https://github.com/commaai/openpilot) routes. MIT licensed.
 
 Originally developed as the CAN analysis tool for **[openpilot](https://github.com/commaai/openpilot)**, Cabana is now maintained independently as a standalone general-purpose analyzer.
 
@@ -30,7 +30,8 @@ Originally developed as the CAN analysis tool for **[openpilot](https://github.c
 | **Vector ASC log** | `.asc` files from CANalyzer, CANoe, or any compatible logger |
 | **candump log** | `.log` files recorded with `candump -l` (SocketCAN) |
 | **PEAK TRC log** | `.trc` files from PEAK PCAN-View / PCAN-Explorer (v1.x and v2.x) |
-| **SocketCAN** | Live capture from a SocketCAN interface (e.g. `can0`) |
+| **CANsub CSV log** | `.csv` files from a [CANsub](https://www.csselectronics.com/products/can-fd-usb-interface-ethernet-cansub-2) (webCAN trace export or python-can-cansub logger) |
+| **SocketCAN** | Live capture from a SocketCAN interface (e.g. `can0`, or a CANsub via its [SocketCAN daemon](https://canlogger.csselectronics.com/cansub-intro/software-tools/socketcan/)) |
 | **comma.ai Panda** | Live capture from a USB-connected Panda device |
 | **ZMQ / Msgq** | Live streaming from a comma device over the network |
 
@@ -209,6 +210,12 @@ Both format versions are supported:
 - **v2.x** — timestamps are `hh:mm:ss.sss` wall-clock, with an optional per-frame channel column
 
 Select the **TRC** tab in the stream selector and browse for one or more `.trc` files. Multiple files are stitched automatically, and the channel number (1-based in the file) is mapped to a 0-based bus index in Cabana.
+
+### Opening a CANsub CSV Log File
+
+Cabana supports `.csv` traces from a CANsub CAN interface, exported from webCAN or recorded with python-can-cansub, including CAN FD frames (up to 64 bytes). CANedge logs converted with `mdf2csv` use the same format.
+
+Select the **CANsub CSV** tab in the stream selector and browse for one or more `.csv` files. Multiple files are stitched automatically, and the `BusChannel` number (1-based in the file) is mapped to a 0-based bus index in Cabana.
 
 ### Using the Stream Selector Dialog
 
