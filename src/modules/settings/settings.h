@@ -48,6 +48,7 @@ class Settings : public QObject {
   QStringList last_asc_files;
   QStringList last_candump_files;
   QStringList last_trc_files;
+  QStringList last_cansub_csv_files;
   QString last_panda_serial;
   QString last_socketcan_device;
   QString last_device_ip;

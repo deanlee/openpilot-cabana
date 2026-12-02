@@ -40,6 +40,7 @@ void settings_op(SettingOperation op) {
   op(s, "last_asc_files", settings.last_asc_files);
   op(s, "last_candump_files", settings.last_candump_files);
   op(s, "last_trc_files", settings.last_trc_files);
+  op(s, "last_cansub_csv_files", settings.last_cansub_csv_files);
   op(s, "last_panda_serial", settings.last_panda_serial);
   op(s, "last_socketcan_device", settings.last_socketcan_device);
   op(s, "last_device_ip", settings.last_device_ip);
