@@ -7,6 +7,7 @@
 #include "modules/settings/settings.h"
 #include "asc_log.h"
 #include "candump_log.h"
+#include "cansub_csv_log.h"
 #include "device.h"
 #include "panda.h"
 #include "route.h"
@@ -49,6 +50,7 @@ StreamSelector::StreamSelector(QWidget* parent) : QDialog(parent) {
   addStreamWidget(new AscLogWidget, tr("&ASC Log"));
   addStreamWidget(new CandumpLogWidget, tr("&candump"));
   addStreamWidget(new TrcLogWidget, tr("&TRC"));
+  addStreamWidget(new CansubCsvLogWidget, tr("CANsub CS&V"));
   addStreamWidget(new PandaWidget, tr("&Panda"));
   if (SocketCanStream::available()) {
     addStreamWidget(new SocketCanWidget, tr("&SocketCAN"));
