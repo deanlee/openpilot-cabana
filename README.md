@@ -69,7 +69,7 @@ git submodule update --init --recursive
 
 ```bash
 python3 -m pip install --upgrade pip
-python -m pip install --no-cache-dir scons numpy "cython>=3.0" setuptools pycapnp
+python -m pip install --no-cache-dir "scons<4.11" numpy "cython>=3.0" setuptools pycapnp
 ```
 
 ### Build
